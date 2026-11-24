@@ -1,10 +1,34 @@
 [project]
 name = "workload-mapper"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Thermal-aware workload-to-core mapping with a set-transformer pointer policy and masked PPO"
 readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "CS2323 Project" }]
 dependencies = [
     "numpy>=2.4.6",
     "torch>=2.15.0",
+]
+
+[project.urls]
+Repository = "https://github.com/uvahotspot/HotSpot"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    "ignore::DeprecationWarning:torch.*",
 ]

@@ -1,4 +1,10 @@
 build
 .cache
 .venv
-
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+*.egg-info/
+results/quick_results.csv
+results/quick_summary.json
