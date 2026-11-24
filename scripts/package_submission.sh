@@ -67,7 +67,13 @@ chmod +x "$DEST/scripts/"*.py "$DEST/scripts/"*.sh 2>/dev/null || true
 echo "==> Creating $ZIP"
 mkdir -p "$DIST"
 rm -f "$ZIP"
-(cd "$STAGE" && zip -qr "$ZIP" workload-mapper)
+if command -v 7z >/dev/null 2>&1; then
+  # 7-Zip's Deflate encoder is a little stronger than Info-ZIP at -9 while
+  # keeping the archive a standard, universally readable ZIP.
+  (cd "$STAGE" && 7z a -tzip -mm=Deflate -mx=9 -bso0 -bsp0 "$ZIP" workload-mapper)
+else
+  (cd "$STAGE" && zip -qr -9 "$ZIP" workload-mapper)
+fi
 
 echo "==> Checking required contents"
 ZIP_LIST="$(unzip -Z1 "$ZIP")"
