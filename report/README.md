@@ -59,14 +59,21 @@ workload sets, with 20 random mappings per workload.
 
 ## Content outline
 
-1. Abstract and introduction
-2. Background: HotSpot thermal model, P/E cores, RL/PPO, pointer networks
-3. Problem formulation: sequential assignment MDP, action masking, reward
-4. Implementation: parser, thermal runner, environment, policy, PPO, baselines
-5. Experimental setup and verification method
-6. Results: overall and per-suite tables, held-out floorplans, discussion
-7. Limitations and future work
-8. LLM-assistance disclosure, references
+1. Executive summary and project-at-a-glance
+2. Project evolution and scope (data, RL, status presentation, consolidation)
+3. Background: HotSpot thermal model, P/E cores, RL/PPO, pointer networks
+4. Problem formulation: sequential assignment MDP, action masking, reward, baselines
+5. Implementation details: package layout, parser, workload model, thermal
+   runner, environment, policy, PPO settings, benchmark suites, CLI tooling
+6. Verification approach: 64 automated tests, correctness checks, benchmark
+   and zero-shot protocols
+7. Experimental setup
+8. Results: overall, per-suite, held-out floorplans, discussion
+9. Changes made after the status presentation
+10. Planned but not completed (explicitly separated from what was delivered)
+11. Future extensions
+12. LLM-usage disclosure, sources, and attribution
+13. Conclusion, plus Appendix A with per-floorplan results
 
 ## Checklist before packaging
 
