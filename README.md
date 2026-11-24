@@ -259,7 +259,10 @@ The zip contains the report, implementation, tests, scripts, README, sample
 dataset, HotSpot sources/prebuilt binaries, trained checkpoint, and results.
 It excludes `.venv`, build directories, caches, and `.git`; the script also
 extracts the archive to a temporary directory, checks the required files, and
-runs the test suite from the extracted copy.
+runs the test suite from the extracted copy. To keep the upload small, the
+dataset preview PNGs are palette-compressed inside the archive (the source
+files in the repository are untouched). If ImageMagick/Pillow is unavailable,
+only the 3D preview images are omitted; all 2D floorplan previews remain.
 
 ## Troubleshooting
 

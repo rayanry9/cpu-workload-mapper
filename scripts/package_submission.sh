@@ -46,8 +46,39 @@ for dir in src scripts tests report results checkpoints; do
     "$ROOT/$dir/" "$DEST/$dir/"
 done
 
-# Sample dataset (small, needed by the tests and CLI)
+# Sample dataset (small, needed by the tests and CLI).  Preview PNGs are
+# palette-compressed in the archive only; the source files stay untouched.
 rsync -a "$ROOT/Sample_dataset/" "$DEST/Sample_dataset/"
+
+compress_previews() {
+  if command -v magick >/dev/null 2>&1; then
+    find "$DEST/Sample_dataset" -name '*.png' -exec \
+      magick {} -colors 256 -strip -define png:compression-level=9 {} \;
+    return 0
+  fi
+  if command -v python3 >/dev/null 2>&1 && python3 -c 'import PIL' >/dev/null 2>&1; then
+    python3 - "$DEST/Sample_dataset" <<'PY'
+import sys
+from pathlib import Path
+from PIL import Image
+for path in Path(sys.argv[1]).rglob("*.png"):
+    image = Image.open(path).convert("RGB")
+    image.quantize(colors=256, dither=Image.Dither.NONE).save(
+        path, optimize=True, compress_level=9
+    )
+PY
+    return 0
+  fi
+  return 1
+}
+if compress_previews; then
+  echo "Palette-compressed dataset preview PNGs (zip only)"
+else
+  # Guarantee a small archive on machines without ImageMagick/Pillow: keep
+  # every 2D floorplan preview and omit only the 3D preview images.
+  find "$DEST/Sample_dataset/3D_floorplans" -name '*.png' -delete 2>/dev/null || true
+  echo "note: omitted 3D preview PNGs (install ImageMagick or Pillow to keep them)"
+fi
 
 # HotSpot sources + prebuilt binaries, without git internals or build objects
 mkdir -p "$DEST/extern/HotSpot"
